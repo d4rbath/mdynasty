@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+actor "Система Google OAuth" as Google
+
+rectangle "Веб-сервис кейсов Dota 2" {
+  (Регистрация) as Register
+  (Вход в систему) as Login
+  (Открытие кейса) as OpenCase
+  (Просмотр инвентаря) as Inventory
+  (Продажа предмета) as SellItem
+  (Активация промокода) as Promo
+  (Настройки) as Settings
+}
+
+database "База данных" as DB
+
+User --> Register
+User --> Login
+User --> OpenCase
+User --> Inventory
+User --> SellItem
+User --> Promo
+User --> Settings
+
+Google --> Login
+
+Register --> DB
+Login --> DB
+OpenCase --> DB
+Inventory --> DB
+SellItem --> DB
+Promo --> DB
+Settings --> DB
+
+@enduml

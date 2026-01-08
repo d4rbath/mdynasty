@@ -1,0 +1,55 @@
+/* ThemeToggle.css */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.theme-label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.theme-switch {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #6f2232, #9d4b5b);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.theme-switch:hover {
+  transform: scale(1.05);
+}
+
+.theme-switch:active {
+  transform: scale(0.95);
+}
+
+.theme-switch.dark {
+  background: linear-gradient(90deg, #2d2d32, #4a4a50);
+}
+
+.theme-switch-handle {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.theme-switch.light .theme-switch-handle {
+  transform: translateX(30px);
+}
+
+

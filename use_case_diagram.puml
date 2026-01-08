@@ -1,0 +1,142 @@
+@startuml MDynasty Use Case Diagram
+
+!define RECTANGLE class
+
+left to right direction
+
+' Акторы
+actor "Пользователь" as User
+actor "Гость" as Guest
+actor "Система" as System
+
+' Пакеты (группировка use cases)
+package "Аутентификация" {
+  usecase "Зарегистрироваться" as UC_Register
+  usecase "Войти в систему" as UC_Login
+  usecase "Выйти из системы" as UC_Logout
+  usecase "Войти через Google OAuth" as UC_GoogleAuth
+  usecase "Получить данные пользователя" as UC_GetMe
+}
+
+package "Управление профилем" {
+  usecase "Просмотреть профиль" as UC_ViewProfile
+  usecase "Редактировать никнейм" as UC_EditUsername
+  usecase "Загрузить аватар" as UC_UploadAvatar
+  usecase "Удалить аватар" as UC_RemoveAvatar
+}
+
+package "Работа с кейсами" {
+  usecase "Просмотреть список кейсов" as UC_ViewCases
+  usecase "Просмотреть детали кейса" as UC_ViewCaseDetails
+  usecase "Открыть кейс" as UC_OpenCase
+}
+
+package "Инвентарь" {
+  usecase "Просмотреть инвентарь" as UC_ViewInventory
+  usecase "Просмотреть детали предмета" as UC_ViewItemDetails
+  usecase "Продать предмет" as UC_SellItem
+}
+
+package "Кошелек и баланс" {
+  usecase "Просмотреть баланс" as UC_ViewBalance
+  usecase "Активировать промокод" as UC_ActivatePromo
+  usecase "Просмотреть историю промокодов" as UC_ViewPromoHistory
+  usecase "Пополнить баланс" as UC_Deposit
+  usecase "Просмотреть историю транзакций" as UC_ViewTransactions
+}
+
+package "Настройки" {
+  usecase "Изменить тему интерфейса" as UC_ChangeTheme
+  usecase "Настроить уведомления" as UC_ConfigureNotifications
+  usecase "Настроить анимации" as UC_ConfigureAnimations
+}
+
+package "Дополнительные функции" {
+  usecase "Просмотреть бонусы" as UC_ViewBonuses
+  usecase "Просмотреть пользовательское соглашение" as UC_ViewAgreement
+}
+
+' Связи Гостя
+Guest --> UC_Register
+Guest --> UC_Login
+Guest --> UC_GoogleAuth
+Guest --> UC_ViewCases
+Guest --> UC_ViewCaseDetails
+Guest --> UC_ViewBonuses
+Guest --> UC_ViewAgreement
+
+' Связи Пользователя
+User --> UC_Logout
+User --> UC_GetMe
+User --> UC_ViewProfile
+User --> UC_EditUsername
+User --> UC_UploadAvatar
+User --> UC_RemoveAvatar
+User --> UC_ViewCases
+User --> UC_ViewCaseDetails
+User --> UC_OpenCase
+User --> UC_ViewInventory
+User --> UC_ViewItemDetails
+User --> UC_SellItem
+User --> UC_ViewBalance
+User --> UC_ActivatePromo
+User --> UC_ViewPromoHistory
+User --> UC_Deposit
+User --> UC_ViewTransactions
+User --> UC_ChangeTheme
+User --> UC_ConfigureNotifications
+User --> UC_ConfigureAnimations
+User --> UC_ViewBonuses
+User --> UC_ViewAgreement
+
+' Связи Системы (автоматические процессы)
+System --> UC_OpenCase : "Рандомизация предмета"
+System --> UC_OpenCase : "Списание баланса"
+System --> UC_OpenCase : "Добавление предмета в инвентарь"
+System --> UC_ActivatePromo : "Начисление коинов"
+System --> UC_SellItem : "Начисление коинов"
+System --> UC_SellItem : "Удаление предмета из инвентаря"
+
+' Расширения (extend relationships)
+UC_OpenCase ..> UC_ViewBalance : <<extend>>\n(проверка баланса)
+UC_OpenCase ..> UC_ViewInventory : <<extend>>\n(обновление инвентаря)
+UC_SellItem ..> UC_ViewBalance : <<extend>>\n(обновление баланса)
+UC_ActivatePromo ..> UC_ViewBalance : <<extend>>\n(обновление баланса)
+
+' Включения (include relationships)
+UC_OpenCase ..> UC_ViewCaseDetails : <<include>>
+UC_SellItem ..> UC_ViewItemDetails : <<include>>
+UC_EditUsername ..> UC_ViewProfile : <<include>>
+
+note right of UC_OpenCase
+  Требует:
+  - Авторизации
+  - Достаточного баланса
+  - Валидного кейса
+end note
+
+note right of UC_ActivatePromo
+  Требует:
+  - Авторизации
+  - Валидного промокода
+  - Промокод не использован
+end note
+
+note right of UC_SellItem
+  Требует:
+  - Авторизации
+  - Предмет в инвентаре
+  - Предмет имеет цену
+end note
+
+@enduml
+
+
+
+
+
+
+
+
+
+

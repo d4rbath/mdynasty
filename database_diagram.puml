@@ -1,0 +1,180 @@
+@startuml MDynasty Database Diagram
+
+' ============================================
+' ДИАГРАММА БАЗЫ ДАННЫХ (скомпонованная)
+' ============================================
+
+' Группа пользователей (левая колонка)
+entity "users" as users {
+  * id : UUID <<PK>>
+  --
+  username : VARCHAR <<UNIQUE>>
+  email : VARCHAR <<UNIQUE>>
+  password_hash : VARCHAR
+  avatar : VARCHAR
+  balance : DECIMAL(10,2) <<default: 1000>>
+  google_id : VARCHAR <<UNIQUE>>
+  google_profile : TEXT
+  is_google_user : BOOLEAN <<default: false>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "inventory_items" as inventory_items {
+  * id : UUID <<PK>>
+  --
+  * user_id : UUID <<FK>>
+  * item_id : UUID <<FK>>
+  quantity : INTEGER <<default: 1>>
+  created_at : TIMESTAMP
+  --
+  (user_id, item_id) <<UNIQUE>>
+}
+
+entity "transactions" as transactions {
+  * id : UUID <<PK>>
+  --
+  * user_id : UUID <<FK>>
+  type : TransactionType
+  amount : DECIMAL(10,2)
+  description : TEXT
+  created_at : TIMESTAMP
+}
+
+entity "case_openings" as case_openings {
+  * id : UUID <<PK>>
+  --
+  * user_id : UUID <<FK>>
+  * case_id : UUID <<FK>>
+  * item_id : UUID <<FK>>
+  created_at : TIMESTAMP
+}
+
+entity "user_promo_codes" as user_promo_codes {
+  * id : INTEGER <<PK, AUTO_INCREMENT>>
+  --
+  * user_id : UUID <<FK>>
+  * promo_code_id : INTEGER <<FK>>
+  used_at : TIMESTAMP
+  --
+  (user_id, promo_code_id) <<UNIQUE>>
+}
+
+' Группа кейсов и предметов (центральная колонка)
+entity "cases" as cases {
+  * id : UUID <<PK>>
+  --
+  name : VARCHAR
+  description : TEXT
+  price : DECIMAL(10,2)
+  image : VARCHAR
+  rarity : Rarity <<default: COMMON>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "items" as items {
+  * id : UUID <<PK>>
+  --
+  name : VARCHAR
+  description : TEXT
+  image : VARCHAR
+  rarity : Rarity
+  price : DECIMAL(10,2)
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "case_items" as case_items {
+  * id : UUID <<PK>>
+  --
+  * case_id : UUID <<FK>>
+  * item_id : UUID <<FK>>
+  rarity : Rarity
+  drop_chance : DECIMAL(5,2)
+  --
+  (case_id, item_id) <<UNIQUE>>
+}
+
+' Группа промокодов (правая колонка)
+entity "promo_codes" as promo_codes {
+  * id : INTEGER <<PK, AUTO_INCREMENT>>
+  --
+  code : VARCHAR <<UNIQUE>>
+  description : TEXT
+  coins : DECIMAL(10,2)
+  is_active : BOOLEAN <<default: true>>
+  max_uses : INTEGER
+  used_count : INTEGER <<default: 0>>
+  expires_at : TIMESTAMP
+  created_at : TIMESTAMP
+}
+
+' ============================================
+' СВЯЗИ (RELATIONSHIPS)
+' ============================================
+
+users ||--o{ inventory_items : "has"
+users ||--o{ transactions : "has"
+users ||--o{ case_openings : "opens"
+users ||--o{ user_promo_codes : "uses"
+
+cases ||--o{ case_items : "contains"
+cases ||--o{ case_openings : "opened"
+
+items ||--o{ case_items : "included_in"
+items ||--o{ inventory_items : "owned_by"
+items ||--o{ case_openings : "received"
+
+promo_codes ||--o{ user_promo_codes : "used_by"
+
+' ============================================
+' КОМПОНОВКА (группировка связанных сущностей)
+' ============================================
+
+' Левая колонка - пользователи и их данные
+users -[hidden]down- inventory_items
+inventory_items -[hidden]down- transactions
+transactions -[hidden]down- case_openings
+case_openings -[hidden]down- user_promo_codes
+
+' Центральная колонка - кейсы и предметы
+cases -[hidden]down- items
+items -[hidden]down- case_items
+
+' Правая колонка - промокоды
+' promo_codes отдельно справа
+
+' Горизонтальное разделение колонок
+users -[hidden]right- cases
+cases -[hidden]right- promo_codes
+
+' ============================================
+' ENUMS
+' ============================================
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAW
+  CASE_PURCHASE
+  CASE_OPENING
+  ITEM_SALE
+}
+
+' ============================================
+' СВЯЗИ С ENUMS
+' ============================================
+
+cases ..> Rarity : uses
+items ..> Rarity : uses
+case_items ..> Rarity : uses
+transactions ..> TransactionType : uses
+
+@enduml

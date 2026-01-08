@@ -1,0 +1,405 @@
+@startuml MDynasty Class Diagram
+
+' ============================================
+' МОДЕЛИ ДАННЫХ (Prisma Models)
+' ============================================
+
+class User {
+  - id: String
+  - username: String?
+  - email: String
+  - passwordHash: String?
+  - avatar: String?
+  - balance: Decimal
+  - googleId: String?
+  - googleProfile: String?
+  - isGoogleUser: Boolean
+  - createdAt: DateTime
+  - updatedAt: DateTime
+  + inventoryItems: InventoryItem[]
+  + transactions: Transaction[]
+  + caseOpenings: CaseOpening[]
+  + promoCodeUsage: UserPromoCode[]
+}
+
+class Case {
+  - id: String
+  - name: String
+  - description: String?
+  - price: Decimal
+  - image: String?
+  - rarity: Rarity
+  - createdAt: DateTime
+  - updatedAt: DateTime
+  + items: CaseItem[]
+  + caseOpenings: CaseOpening[]
+}
+
+class Item {
+  - id: String
+  - name: String
+  - description: String?
+  - image: String?
+  - rarity: Rarity
+  - price: Decimal?
+  - createdAt: DateTime
+  - updatedAt: DateTime
+  + caseItems: CaseItem[]
+  + inventoryItems: InventoryItem[]
+  + caseOpenings: CaseOpening[]
+}
+
+class CaseItem {
+  - id: String
+  - caseId: String
+  - itemId: String
+  - rarity: Rarity
+  - dropChance: Decimal
+}
+
+class InventoryItem {
+  - id: String
+  - userId: String
+  - itemId: String
+  - quantity: Int
+  - createdAt: DateTime
+}
+
+class Transaction {
+  - id: String
+  - userId: String
+  - type: TransactionType
+  - amount: Decimal
+  - description: String?
+  - createdAt: DateTime
+}
+
+class CaseOpening {
+  - id: String
+  - userId: String
+  - caseId: String
+  - itemId: String
+  - createdAt: DateTime
+}
+
+class PromoCode {
+  - id: Int
+  - code: String
+  - description: String?
+  - coins: Decimal
+  - isActive: Boolean
+  - maxUses: Int?
+  - usedCount: Int
+  - expiresAt: DateTime?
+  - createdAt: DateTime
+  + usedBy: UserPromoCode[]
+}
+
+class UserPromoCode {
+  - id: Int
+  - userId: String
+  - promoCodeId: Int
+  - usedAt: DateTime
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAW
+  CASE_PURCHASE
+  CASE_OPENING
+  ITEM_SALE
+}
+
+' ============================================
+' REACT КОМПОНЕНТЫ (Frontend)
+' ============================================
+
+class App {
+  + render(): JSX.Element
+}
+
+class Header {
+  - isLoginModalOpen: boolean
+  - isRegisterModalOpen: boolean
+  - user: User | null
+  - balance: number
+  - isLoadingUser: boolean
+  + checkAuth(): void
+  + loadBalance(): void
+}
+
+class CaseRoulette {
+  - items: Item[]
+  - selectedItem: Item | null
+  - isSpinning: boolean
+  + startSpin(): void
+  + stopSpin(): void
+}
+
+class LoginModal {
+  - isOpen: boolean
+  - email: string
+  - password: string
+  + handleLogin(): void
+  + handleClose(): void
+}
+
+class RegisterModal {
+  - isOpen: boolean
+  - username: string
+  - email: string
+  - password: string
+  + handleRegister(): void
+  + handleClose(): void
+}
+
+class UserMenuDropdown {
+  - isOpen: boolean
+  + handleLogout(): void
+  + navigateToProfile(): void
+}
+
+class HomePage {
+  - cases: Case[]
+  - isLoading: boolean
+  + loadCases(): void
+}
+
+class CasePage {
+  - case: Case | null
+  - isLoading: boolean
+  - selectedItem: Item | null
+  + openCase(): void
+}
+
+class InventoryPage {
+  - inventory: InventoryItem[]
+  - isLoading: boolean
+  + loadInventory(): void
+  + sellItem(itemId: string): void
+}
+
+class ProfilePage {
+  - user: User | null
+  - isLoading: boolean
+  + loadProfile(): void
+  + updateProfile(): void
+  + uploadAvatar(): void
+}
+
+class WalletPage {
+  - balance: number
+  - transactions: Transaction[]
+  - isLoading: boolean
+  + loadBalance(): void
+  + loadTransactions(): void
+  + deposit(amount: number): void
+}
+
+class BonusesPage {
+  - promoHistory: UserPromoCode[]
+  - isLoading: boolean
+  + loadPromoHistory(): void
+  + activatePromo(code: string): void
+}
+
+' ============================================
+' СЕРВИСЫ И API (Services)
+' ============================================
+
+class ApiService {
+  - API_BASE_URL: string
+  + getToken(): string
+  + setToken(token: string): void
+  + removeToken(): void
+  + fetchAPI(endpoint: string, options: object): Promise<any>
+}
+
+class AuthAPI {
+  + register(username: string, email: string, password: string): Promise<Response>
+  + login(email: string, password: string): Promise<Response>
+  + logout(): void
+  + getMe(): Promise<Response>
+  + checkUsername(username: string): Promise<Response>
+}
+
+class CasesAPI {
+  + getAll(): Promise<Case[]>
+  + getById(id: string): Promise<Case>
+  + open(caseId: string): Promise<Response>
+}
+
+class UserAPI {
+  + getInventory(): Promise<InventoryItem[]>
+  + getBalance(): Promise<Response>
+  + deposit(amount: number): Promise<Response>
+  + getTransactions(limit: number, offset: number): Promise<Transaction[]>
+  + getProfile(): Promise<User>
+  + updateProfile(username: string): Promise<Response>
+  + sellItem(inventoryItemId: string): Promise<Response>
+  + getInventoryItem(inventoryItemId: string): Promise<InventoryItem>
+  + uploadAvatar(file: File): Promise<Response>
+}
+
+class PromoAPI {
+  + activatePromoCode(code: string): Promise<Response>
+  + getPromoHistory(): Promise<UserPromoCode[]>
+  + getPromoInfo(code: string): Promise<PromoCode>
+}
+
+' ============================================
+' КОНТЕКСТЫ (Contexts)
+' ============================================
+
+class ThemeContext {
+  - theme: string
+  - toggleTheme(): void
+}
+
+' ============================================
+' БЭКЕНД РОУТЫ (Backend Routes)
+' ============================================
+
+class AuthRoutes {
+  + POST /auth/register
+  + POST /auth/login
+  + GET /auth/me
+  + POST /auth/check-username
+}
+
+class CasesRoutes {
+  + GET /cases
+  + GET /cases/:id
+  + POST /cases/:id/open
+}
+
+class UserRoutes {
+  + GET /user/inventory
+  + GET /user/balance
+  + POST /user/deposit
+  + GET /user/transactions
+  + GET /user/profile
+  + PUT /user/profile
+  + POST /user/avatar
+  + POST /user/inventory/:id/sell
+}
+
+class PromoRoutes {
+  + POST /promo/activate
+  + GET /promo/user/history
+  + GET /promo/:code
+}
+
+' ============================================
+' СВЯЗИ (Relationships)
+' ============================================
+
+' Модели данных
+User "1" *-- "many" InventoryItem
+User "1" *-- "many" Transaction
+User "1" *-- "many" CaseOpening
+User "1" *-- "many" UserPromoCode
+
+Case "1" *-- "many" CaseItem
+Case "1" *-- "many" CaseOpening
+
+Item "1" *-- "many" CaseItem
+Item "1" *-- "many" InventoryItem
+Item "1" *-- "many" CaseOpening
+
+CaseItem --> Case
+CaseItem --> Item
+
+InventoryItem --> User
+InventoryItem --> Item
+
+Transaction --> User
+
+CaseOpening --> User
+CaseOpening --> Case
+CaseOpening --> Item
+
+PromoCode "1" *-- "many" UserPromoCode
+UserPromoCode --> User
+UserPromoCode --> PromoCode
+
+Item ..> Rarity : uses
+Case ..> Rarity : uses
+CaseItem ..> Rarity : uses
+Transaction ..> TransactionType : uses
+
+' React компоненты
+App --> Header
+App --> HomePage
+App --> CasePage
+App --> InventoryPage
+App --> ProfilePage
+App --> WalletPage
+App --> BonusesPage
+App --> ThemeContext
+
+Header --> LoginModal
+Header --> RegisterModal
+Header --> UserMenuDropdown
+Header --> AuthAPI
+Header --> UserAPI
+
+CasePage --> CaseRoulette
+CasePage --> CasesAPI
+
+HomePage --> CasesAPI
+
+InventoryPage --> UserAPI
+
+ProfilePage --> UserAPI
+
+WalletPage --> UserAPI
+
+BonusesPage --> PromoAPI
+
+' API сервисы
+ApiService <|-- AuthAPI
+ApiService <|-- CasesAPI
+ApiService <|-- UserAPI
+ApiService <|-- PromoAPI
+
+' Бэкенд роуты используют модели
+AuthRoutes ..> User : uses
+CasesRoutes ..> Case : uses
+CasesRoutes ..> Item : uses
+CasesRoutes ..> CaseOpening : uses
+UserRoutes ..> User : uses
+UserRoutes ..> InventoryItem : uses
+UserRoutes ..> Transaction : uses
+PromoRoutes ..> PromoCode : uses
+PromoRoutes ..> UserPromoCode : uses
+
+note right of User
+  Основная модель пользователя
+  Поддерживает обычную и Google OAuth аутентификацию
+end note
+
+note right of Case
+  Кейс содержит предметы через CaseItem
+  Каждый предмет имеет шанс выпадения (dropChance)
+end note
+
+note right of Item
+  Предмет может быть в нескольких кейсах
+  Имеет редкость и опциональную цену
+end note
+
+note right of CaseOpening
+  История открытий кейсов
+  Связывает пользователя, кейс и выпавший предмет
+end note
+
+@enduml
+

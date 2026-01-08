@@ -1,0 +1,583 @@
+{
+  "cases": [
+    {
+      "name": "КЕЙС РУН БОГАТСТВА",
+      "description": "Кейс с рунами богатства",
+      "price": 100,
+      "image": "/media/Rune/bountyRune.webp",
+      "rarity": "COMMON",
+      "items": [
+        {
+          "name": "Draconic Requiem",
+          "image": "/media/Items/DraconicRequiem_61.webp",
+          "rarity": "COMMON",
+          "price": 42
+        },
+        {
+          "name": "Spina Infernalis",
+          "image": "/media/Items/SpinaInfernalis_62.webp",
+          "rarity": "COMMON",
+          "price": 38
+        },
+        {
+          "name": "Mars Gallus",
+          "image": "/media/Items/MarsGallus_63.webp",
+          "rarity": "COMMON",
+          "price": 45
+        },
+        {
+          "name": "The Rose of Ristul",
+          "image": "/media/Items/TheRoseofRistul_64.webp",
+          "rarity": "COMMON",
+          "price": 35
+        },
+        {
+          "name": "Tome of Infinite Terror",
+          "image": "/media/Items/TomeofInfiniteTerror_65.webp",
+          "rarity": "RARE",
+          "price": 75
+        },
+        {
+          "name": "Raven Harvest",
+          "image": "/media/Items/RavenHarvest_66.webp",
+          "rarity": "RARE",
+          "price": 68
+        },
+        {
+          "name": "Crystalline Crown",
+          "image": "/media/Items/CrystallineCrown_67.webp",
+          "rarity": "RARE",
+          "price": 82
+        },
+        {
+          "name": "Phalanx of The Bronze Eagle",
+          "image": "/media/Items/PhalanxoOfTheBronzeEagle_70.webp",
+          "rarity": "EPIC",
+          "price": 125
+        },
+        {
+          "name": "Guardian Snow Angel",
+          "image": "/media/Items/GuardianSnowAngel_99.webp",
+          "rarity": "LEGENDARY",
+          "price": 185
+        }
+      ]
+    },
+    {
+      "name": "КЕЙС РУН МУДРОСТИ",
+      "description": "Кейс с рунами мудрости",
+      "price": 200,
+      "image": "/media/Rune/wisdomRune.webp",
+      "rarity": "COMMON",
+      "items": [
+        {
+          "name": "Madam Mamba",
+          "image": "/media/Items/MadamMamba_54.webp",
+          "rarity": "COMMON",
+          "price": 72
+        },
+        {
+          "name": "Arc Adder",
+          "image": "/media/Items/ArcAdder_55.webp",
+          "rarity": "COMMON",
+          "price": 65
+        },
+        {
+          "name": "Slithering Stone",
+          "image": "/media/Items/SlitheringStone_56.webp",
+          "rarity": "COMMON",
+          "price": 58
+        },
+        {
+          "name": "Obsidian Ophis",
+          "image": "/media/Items/ObsidianOphis_57.webp",
+          "rarity": "COMMON",
+          "price": 81
+        },
+        {
+          "name": "Call of the Coral Cultist",
+          "image": "/media/Items/CalloftheCoralCultist_58.webp",
+          "rarity": "RARE",
+          "price": 128
+        },
+        {
+          "name": "Potion Potentate",
+          "image": "/media/Items/PotionPotentate_59.webp",
+          "rarity": "RARE",
+          "price": 142
+        },
+        {
+          "name": "Grimfeather the Grotesque",
+          "image": "/media/Items/GrimfeathertheGrotesque_60.webp",
+          "rarity": "RARE",
+          "price": 115
+        },
+        {
+          "name": "Scarlet Subversion",
+          "image": "/media/Items/ScarletSubversion_83.webp",
+          "rarity": "EPIC",
+          "price": 195
+        },
+        {
+          "name": "Roost of The Winter Raven",
+          "image": "/media/Items/RoostOfTheWinterRaven_96.webp",
+          "rarity": "LEGENDARY",
+          "price": 295
+        }
+      ]
+    },
+    {
+      "name": "КЕЙС РУН РЕГЕНЕРАЦИИ",
+      "description": "Кейс с рунами регенерации",
+      "price": 300,
+      "image": "/media/Rune/regenRune.png",
+      "rarity": "RARE",
+      "items": [
+        {
+          "name": "Twitcher",
+          "image": "/media/Items/Twitcher_68.webp",
+          "rarity": "COMMON",
+          "price": 95
+        },
+        {
+          "name": "Highborn Heretic",
+          "image": "/media/Items/HighbornHeretic_69.webp",
+          "rarity": "COMMON",
+          "price": 112
+        },
+        {
+          "name": "Verdant Swarm",
+          "image": "/media/Items/VerdantSwarm_71.webp",
+          "rarity": "COMMON",
+          "price": 88
+        },
+        {
+          "name": "Imperial Ember",
+          "image": "/media/Items/ImperialEmber_72.webp",
+          "rarity": "COMMON",
+          "price": 105
+        },
+        {
+          "name": "Blood Raven",
+          "image": "/media/Items/BloodRaven_73.webp",
+          "rarity": "RARE",
+          "price": 178
+        },
+        {
+          "name": "Icewrack Marauder",
+          "image": "/media/Items/IcewrackMarauder_74.webp",
+          "rarity": "RARE",
+          "price": 195
+        },
+        {
+          "name": "Northern Blight",
+          "image": "/media/Items/NorthernBlight_75.webp",
+          "rarity": "RARE",
+          "price": 165
+        },
+        {
+          "name": "Doll of The Dead",
+          "image": "/media/Items/DollOfTheDead_98.webp",
+          "rarity": "EPIC",
+          "price": 285
+        },
+        {
+          "name": "Indomitable Legacy",
+          "image": "/media/Items/IndomitableLegacy_90.webp",
+          "rarity": "LEGENDARY",
+          "price": 395
+        }
+      ]
+    },
+    {
+      "name": "КЕЙС РУН ИЛЛЮЗИЙ",
+      "description": "Кейс с рунами иллюзий",
+      "price": 400,
+      "image": "/media/Rune/illusionRune.webp",
+      "rarity": "EPIC",
+      "items": [
+        {
+          "name": "The Igneous Stone",
+          "image": "/media/Items/TheIgneousStone_76.webp",
+          "rarity": "COMMON",
+          "price": 142
+        },
+        {
+          "name": "Harvest's Hound",
+          "image": "/media/Items/Harvest'sHound_77.webp",
+          "rarity": "COMMON",
+          "price": 128
+        },
+        {
+          "name": "Clan of The Arctic Owlbear",
+          "image": "/media/Items/ClanOfTheArcticOwlbear_78.webp",
+          "rarity": "COMMON",
+          "price": 155
+        },
+        {
+          "name": "Trophies of The Hallowed Hunt",
+          "image": "/media/Items/TrophiesOfTheHallowedHunt_79.webp",
+          "rarity": "COMMON",
+          "price": 138
+        },
+        {
+          "name": "Seadog's Stash",
+          "image": "/media/Items/Seadog'sStash_80.webp",
+          "rarity": "RARE",
+          "price": 235
+        },
+        {
+          "name": "Whippersnapper",
+          "image": "/media/Items/Whippersnapper_82.webp",
+          "rarity": "RARE",
+          "price": 218
+        },
+        {
+          "name": "Paragon's Pride",
+          "image": "/media/Items/Paragon'sPride_95.webp",
+          "rarity": "RARE",
+          "price": 252
+        },
+        {
+          "name": "Wrath of The Celestial Sentinel",
+          "image": "/media/Items/WrathOfTheCelestialSentinel_85.webp",
+          "rarity": "EPIC",
+          "price": 365
+        },
+        {
+          "name": "Fluttering Breeze",
+          "image": "/media/Items/FlutteringBreeze_97.webp",
+          "rarity": "LEGENDARY",
+          "price": 485
+        }
+      ]
+    },
+    {
+      "name": "КЕЙС РУН ДВОЙНОГО УРОНА",
+      "description": "Кейс с рунами двойного урона",
+      "price": 500,
+      "image": "/media/Rune/ddRune.webp",
+      "rarity": "LEGENDARY",
+      "items": [
+        {
+          "name": "Pyrexae Polymorph Perfected",
+          "image": "/media/Items/PyrexaePolymorphPerfected_86.webp",
+          "rarity": "COMMON",
+          "price": 178
+        },
+        {
+          "name": "Cosmic Concoctioneers",
+          "image": "/media/Items/CosmicConcoctioneers_88.webp",
+          "rarity": "COMMON",
+          "price": 195
+        },
+        {
+          "name": "Stranger in The Wandering Isles",
+          "image": "/media/Items/StrangerInTheWanderingIsles_89.webp",
+          "rarity": "COMMON",
+          "price": 165
+        },
+        {
+          "name": "Caerulean Star",
+          "image": "/media/Items/CaeruleanStar_91.webp",
+          "rarity": "COMMON",
+          "price": 188
+        },
+        {
+          "name": "Hounds of Obsession",
+          "image": "/media/Items/HoundsOfObsession_81.webp",
+          "rarity": "RARE",
+          "price": 295
+        },
+        {
+          "name": "Blacksail Cannoneer",
+          "image": "/media/Items/BlacksailCannoneer_93.webp",
+          "rarity": "RARE",
+          "price": 312
+        },
+        {
+          "name": "Steward of The Forbidden Chamber",
+          "image": "/media/Items/StewardOfTheForbiddenChamber_92.webp",
+          "rarity": "RARE",
+          "price": 278
+        },
+        {
+          "name": "Shadowleaf Insurgent",
+          "image": "/media/Items/ShadowleafInsurgent_84.webp",
+          "rarity": "EPIC",
+          "price": 445
+        },
+        {
+          "name": "Cult of The Demon Trickster",
+          "image": "/media/Items/CultOfTheDemonTrickster_94.webp",
+          "rarity": "EPIC",
+          "price": 425
+        },
+        {
+          "name": "Days of The Demon",
+          "image": "/media/Items/DaysOfTheDemon_87.webp",
+          "rarity": "LEGENDARY",
+          "price": 625
+        }
+      ]
+    },
+    {
+      "name": "Кейс тишины",
+      "description": "Кейс тишины",
+      "price": 100,
+      "image": "/media/Cases/silentCase.png",
+      "rarity": "COMMON",
+      "items": [
+        {
+          "name": "Lionheart",
+          "image": "/media/Items/Lionheart_17.webp",
+          "rarity": "COMMON",
+          "price": 41
+        },
+        {
+          "name": "Direstone Bindings",
+          "image": "/media/Items/DirestoneBindings_18.webp",
+          "rarity": "COMMON",
+          "price": 36
+        },
+        {
+          "name": "Iris of the Equilibrium",
+          "image": "/media/Items/IrisoftheEquilibrium_19.webp",
+          "rarity": "COMMON",
+          "price": 44
+        },
+        {
+          "name": "Bastion of the Lionsguard",
+          "image": "/media/Items/BastionoftheLionsguard_20.webp",
+          "rarity": "COMMON",
+          "price": 39
+        },
+        {
+          "name": "Broken Scale",
+          "image": "/media/Items/BrokenScale_21.webp",
+          "rarity": "RARE",
+          "price": 72
+        },
+        {
+          "name": "Dragonfire",
+          "image": "/media/Items/Dragonfire_22.webp",
+          "rarity": "RARE",
+          "price": 78
+        },
+        {
+          "name": "Spring Lineage Relics of Glorious Inspiration",
+          "image": "/media/Items/SpringLineageRelicsofGloriousInspiration_23.webp",
+          "rarity": "RARE",
+          "price": 85
+        },
+        {
+          "name": "Stone Giant Stronghold",
+          "image": "/media/Items/StoneGiantStronghold_24.webp",
+          "rarity": "EPIC",
+          "price": 128
+        },
+        {
+          "name": "Fluid Frenzy",
+          "image": "/media/Items/FluidFrenzy_25.webp",
+          "rarity": "LEGENDARY",
+          "price": 175
+        }
+      ]
+    },
+    {
+      "name": "Кейс ринг мастера",
+      "description": "Кейс ринг мастера",
+      "price": 200,
+      "image": "/media/Cases/ringmasterCase.png",
+      "rarity": "COMMON",
+      "items": [
+        {
+          "name": "The Ghastly Gourmand",
+          "image": "/media/Items/TheGhastlyGourmand_26.webp",
+          "rarity": "COMMON",
+          "price": 68
+        },
+        {
+          "name": "Warlord of Hell",
+          "image": "/media/Items/WarlordofHell_27.webp",
+          "rarity": "COMMON",
+          "price": 74
+        },
+        {
+          "name": "Brackish Stalker",
+          "image": "/media/Items/BrackishStalker_28.webp",
+          "rarity": "COMMON",
+          "price": 61
+        },
+        {
+          "name": "Eye of the Weathered Storm",
+          "image": "/media/Items/EyeoftheWeatheredStorm_29.webp",
+          "rarity": "COMMON",
+          "price": 79
+        },
+        {
+          "name": "Blueheart Sovereign",
+          "image": "/media/Items/BlueheartSovereign_30.webp",
+          "rarity": "RARE",
+          "price": 132
+        },
+        {
+          "name": "Chimeric Rapport",
+          "image": "/media/Items/ChimericRapport_31.webp",
+          "rarity": "RARE",
+          "price": 118
+        },
+        {
+          "name": "Epoch of the Abysm",
+          "image": "/media/Items/EpochoftheAbysm_32.webp",
+          "rarity": "RARE",
+          "price": 145
+        },
+        {
+          "name": "Worship of the Whispered Wing",
+          "image": "/media/Items/WorshipoftheWhisperedWing_33.webp",
+          "rarity": "EPIC",
+          "price": 198
+        },
+        {
+          "name": "Cunning Counterfeit",
+          "image": "/media/Items/CunningCounterfeit_34.webp",
+          "rarity": "LEGENDARY",
+          "price": 285
+        }
+      ]
+    },
+    {
+      "name": "Кейс телепортации",
+      "description": "Кейс телепортации",
+      "price": 300,
+      "image": "/media/Cases/tpCase.png",
+      "rarity": "RARE",
+      "items": [
+        {
+          "name": "Hunter's Dawn",
+          "image": "/media/Items/Hunter'sDawn_35.webp",
+          "rarity": "COMMON",
+          "price": 98
+        },
+        {
+          "name": "Vespertine Guard",
+          "image": "/media/Items/VespertineGuard_36.webp",
+          "rarity": "COMMON",
+          "price": 115
+        },
+        {
+          "name": "Delightful Affliction",
+          "image": "/media/Items/DelightfulAffliction_37.webp",
+          "rarity": "COMMON",
+          "price": 107
+        },
+        {
+          "name": "Bestowments of the Centurion Vanguard",
+          "image": "/media/Items/BestowmentsoftheCenturionVanguard_38.webp",
+          "rarity": "COMMON",
+          "price": 122
+        },
+        {
+          "name": "Golden Nirvana",
+          "image": "/media/Items/GoldenNirvana_39.webp",
+          "rarity": "RARE",
+          "price": 188
+        },
+        {
+          "name": "Eternal Purgatory",
+          "image": "/media/Items/EternalPurgatory_40.webp",
+          "rarity": "RARE",
+          "price": 195
+        },
+        {
+          "name": "Stoutheart Growler",
+          "image": "/media/Items/StoutheartGrowler_41.webp",
+          "rarity": "RARE",
+          "price": 172
+        },
+        {
+          "name": "Sodbustin' Saboteurs",
+          "image": "/media/Items/Sodbustin'Saboteurs_42.webp",
+          "rarity": "EPIC",
+          "price": 295
+        },
+        {
+          "name": "Sins of the Simian Sovereign",
+          "image": "/media/Items/SinsoftheSimianSovereign_43.webp",
+          "rarity": "LEGENDARY",
+          "price": 405
+        }
+      ]
+    },
+    {
+      "name": "Кейс габена",
+      "description": "Кейс Габена",
+      "price": 400,
+      "image": "/media/Cases/gabenCase.png",
+      "rarity": "EPIC",
+      "items": [
+        {
+          "name": "Laurels of the Dawnstar",
+          "image": "/media/Items/LaurelsoftheDawnstar_44.webp",
+          "rarity": "COMMON",
+          "price": 148
+        },
+        {
+          "name": "Seed of Strife",
+          "image": "/media/Items/SeedofStrife_45.webp",
+          "rarity": "COMMON",
+          "price": 135
+        },
+        {
+          "name": "Harrow's Harvest",
+          "image": "/media/Items/Harrow'sHarvest_46.webp",
+          "rarity": "COMMON",
+          "price": 162
+        },
+        {
+          "name": "Blinding Bastion",
+          "image": "/media/Items/BlindingBastion_47.webp",
+          "rarity": "COMMON",
+          "price": 141
+        },
+        {
+          "name": "Angel of the Abyss",
+          "image": "/media/Items/AngeloftheAbyss_48.webp",
+          "rarity": "RARE",
+          "price": 245
+        },
+        {
+          "name": "The White Widow",
+          "image": "/media/Items/TheWhiteWidow_49.webp",
+          "rarity": "RARE",
+          "price": 268
+        },
+        {
+          "name": "Insatiable Seas",
+          "image": "/media/Items/InsatiableSeas_50.webp",
+          "rarity": "RARE",
+          "price": 232
+        },
+        {
+          "name": "Prehistoric Predator",
+          "image": "/media/Items/PrehistoricPredator_53.webp",
+          "rarity": "RARE",
+          "price": 255
+        },
+        {
+          "name": "Glutton of Punishment",
+          "image": "/media/Items/GluttonofPunishment_51.webp",
+          "rarity": "EPIC",
+          "price": 375
+        },
+        {
+          "name": "Lord of the Sundered Souls",
+          "image": "/media/Items/LordoftheSunderedSouls_52.webp",
+          "rarity": "LEGENDARY",
+          "price": 495
+        }
+      ]
+    }
+  ]
+}

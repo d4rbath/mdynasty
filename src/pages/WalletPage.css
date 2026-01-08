@@ -1,0 +1,279 @@
+/* src/pages/WalletPage.css */
+.wallet-page {
+  min-height: calc(100vh - 86px);
+  padding: 40px 20px;
+  background: var(--bg-gradient);
+  transition: background 0.3s ease;
+}
+
+.wallet-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Секция баланса */
+.balance-section {
+  background: linear-gradient(135deg, var(--primary-color), #8b2e43);
+  border-radius: 16px;
+  padding: 30px;
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.balance-title {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  opacity: 0.9;
+}
+
+.balance-display {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+
+.balance-label {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.balance-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 48px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Секция промокода */
+.promo-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.promo-title {
+  margin: 0 0 10px 0;
+  color: var(--text-color);
+}
+
+.promo-description {
+  margin: 0 0 20px 0;
+  color: var(--text-color-secondary);
+  opacity: 0.8;
+}
+
+.promo-form {
+  margin-bottom: 20px;
+}
+
+.promo-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.promo-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.promo-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.promo-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--primary-color), #8b2e43);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 120px;
+}
+
+.promo-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(111, 34, 50, 0.4);
+}
+
+.promo-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.promo-error {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.promo-success {
+  color: #4CAF50;
+  font-size: 14px;
+  margin-top: 5px;
+  padding: 10px;
+  background: rgba(76, 175, 80, 0.1);
+  border-radius: 8px;
+}
+
+/* Доступные промокоды */
+.available-promos {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.available-promos h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: var(--text-color-secondary);
+}
+
+.promo-examples {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.promo-example {
+  padding: 6px 12px;
+  background: rgba(111, 34, 50, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  color: var(--primary-color);
+  font-family: monospace;
+  font-size: 14px;
+}
+
+/* История промокодов */
+.promo-history-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.history-title {
+  margin: 0 0 20px 0;
+  color: var(--text-color);
+}
+
+.empty-history {
+  color: var(--text-color-secondary);
+  text-align: center;
+  padding: 40px;
+  opacity: 0.7;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+}
+
+/* Стилизация скроллбара */
+.history-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: #8b2e43;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: background 0.2s;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.history-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.history-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-description {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.history-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-coins {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.history-coins.positive {
+  color: #4CAF50;
+}
+
+.history-coins.negative {
+  color: #ff6b6b;
+}
+
+.history-date {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+  opacity: 0.7;
+}
+
+
+
+

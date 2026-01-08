@@ -1,0 +1,121 @@
+/* src/pages/AuthCallbackPage.css */
+.auth-callback-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.auth-callback-container {
+  text-align: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 400px;
+  width: 90%;
+}
+
+.auth-callback-container h2 {
+  color: #ffffff;
+  margin: 20px 0 10px;
+  font-size: 1.5rem;
+}
+
+.auth-callback-container p {
+  color: #a0a0a0;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Spinner */
+.auth-callback-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #4285f4;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success icon */
+.auth-callback-success {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #34a853 0%, #2d8f47 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 32px;
+  color: white;
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Error icon */
+.auth-callback-error {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 32px;
+  color: white;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.auth-callback-redirect {
+  margin-top: 15px !important;
+  font-size: 0.85rem !important;
+  color: #666 !important;
+}
+
+/* Light theme */
+[data-theme="light"] .auth-callback-page {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 50%, #d1d8e0 100%);
+}
+
+[data-theme="light"] .auth-callback-container {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .auth-callback-container h2 {
+  color: #1a1a2e;
+}
+
+[data-theme="light"] .auth-callback-container p {
+  color: #666;
+}
+
+[data-theme="light"] .auth-callback-spinner {
+  border-color: rgba(0, 0, 0, 0.1);
+  border-top-color: #4285f4;
+}
+
+

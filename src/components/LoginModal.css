@@ -1,0 +1,228 @@
+/* src/components/LoginModal.css */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 29, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+  
+  .modal-content {
+    background: linear-gradient(135deg, #1A1A1D 0%, #4E4E50 100%);
+    padding: 40px;
+    border-radius: 12px;
+    border: 2px solid #6F2232;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #C3073F;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .close-button:hover {
+    color: #FFFFFF;
+  }
+  
+  .modal-content h2 {
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 30px;
+    font-size: 24px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #4E4E50;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+  }
+  
+  .form-group input:focus {
+    outline: none;
+    border-color: #C3073F;
+  }
+  
+  .form-group input.error {
+    border-color: #C3073F;
+  }
+  
+  .error-text {
+    color: #C3073F;
+    font-size: 14px;
+    margin-top: 5px;
+    display: block;
+  }
+  
+  .password-strength {
+    margin-top: 10px;
+  }
+  
+  .strength-bars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  
+  .strength-bar {
+    height: 4px;
+    flex: 1;
+    background-color: #4E4E50;
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .strength-bar.active.weak {
+    background-color: #C3073F;
+  }
+  
+  .strength-bar.active.strong {
+    background-color: #4CAF50;
+  }
+  
+  .strength-text {
+    font-size: 12px;
+    color: #FFFFFF;
+  }
+  
+  .agreement-group {
+    margin: 20px 0;
+  }
+  
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .checkbox-label input {
+    display: none;
+  }
+  
+  .checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #4E4E50;
+    border-radius: 4px;
+    margin-right: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .checkbox-label input:checked + .checkmark {
+    background: #C3073F;
+    border-color: #C3073F;
+  }
+  
+  .checkbox-label input:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .agreement-link {
+    color: #C3073F;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .agreement-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+  
+  .submit-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #C3073F 0%, #950740 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+  
+  .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(195, 7, 63, 0.4);
+  }
+  
+  .switch-auth {
+    text-align: center;
+    color: #FFFFFF;
+  }
+  
+  .switch-link {
+    background: none;
+    border: none;
+    color: #C3073F;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+    transition: color 0.3s ease;
+  }
+  
+  .switch-link:hover {
+    color: #FFFFFF;
+  }
+
+  .error-message {
+    background: rgba(195, 7, 63, 0.2);
+    border: 1px solid #C3073F;
+    color: #FF6B6B;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .submit-button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }

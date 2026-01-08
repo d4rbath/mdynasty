@@ -1,0 +1,117 @@
+@startuml MDynasty Simple Class Diagram
+
+' ============================================
+' ОСНОВНЫЕ МОДЕЛИ ДАННЫХ
+' ============================================
+
+class User {
+  - id: String
+  - username: String
+  - email: String
+  - balance: Decimal
+  - avatar: String
+}
+
+class Case {
+  - id: String
+  - name: String
+  - price: Decimal
+  - image: String
+}
+
+class Item {
+  - id: String
+  - name: String
+  - rarity: Rarity
+  - price: Decimal
+}
+
+class InventoryItem {
+  - id: String
+  - quantity: Int
+}
+
+class Transaction {
+  - id: String
+  - type: TransactionType
+  - amount: Decimal
+}
+
+class PromoCode {
+  - id: Int
+  - code: String
+  - coins: Decimal
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAW
+  CASE_PURCHASE
+  CASE_OPENING
+}
+
+' ============================================
+' API СЕРВИСЫ
+' ============================================
+
+class AuthAPI {
+  + register(username: String, email: String, password: String): Promise<Response>
+  + login(email: String, password: String): Promise<Response>
+  + logout(): void
+  + getMe(): Promise<Response>
+  + checkUsername(username: String): Promise<Response>
+}
+
+class CasesAPI {
+  + getAll(): Promise<Case[]>
+  + getById(id: String): Promise<Case>
+  + open(caseId: String): Promise<Response>
+}
+
+class UserAPI {
+  + getInventory(): Promise<InventoryItem[]>
+  + getBalance(): Promise<Response>
+  + deposit(amount: Number): Promise<Response>
+  + getTransactions(limit: Number, offset: Number): Promise<Transaction[]>
+  + getProfile(): Promise<User>
+  + updateProfile(username: String): Promise<Response>
+  + sellItem(inventoryItemId: String): Promise<Response>
+  + uploadAvatar(file: File): Promise<Response>
+}
+
+class PromoAPI {
+  + activatePromoCode(code: String): Promise<Response>
+  + getPromoHistory(): Promise<UserPromoCode[]>
+  + getPromoInfo(code: String): Promise<PromoCode>
+}
+
+' ============================================
+' ОСНОВНЫЕ СВЯЗИ
+' ============================================
+
+User "1" *-- "many" InventoryItem
+User "1" *-- "many" Transaction
+Case "1" *-- "many" Item
+Item "1" *-- "many" InventoryItem
+User "1" *-- "many" PromoCode
+
+Item ..> Rarity : uses
+Transaction ..> TransactionType : uses
+
+AuthAPI ..> User : works with
+CasesAPI ..> Case : works with
+CasesAPI ..> Item : works with
+UserAPI ..> User : works with
+UserAPI ..> InventoryItem : works with
+UserAPI ..> Transaction : works with
+PromoAPI ..> PromoCode : works with
+
+@enduml
+

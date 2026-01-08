@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+} 
+
+model User {
+  id            String    @id @default(uuid())
+  username      String?   @unique
+  email         String    @unique
+  passwordHash  String?   @map("password_hash") // для гугл юзеров - нулл
+  avatar        String?   
+  balance       Decimal   @default(1000) @db.Decimal(10, 2)
+  googleId      String?   @unique @map("google_id") 
+  googleProfile String?   @map("google_profile") @db.Text 
+  isGoogleUser  Boolean   @default(false) @map("is_google_user")
+  lastDailyBonus DateTime? @map("last_daily_bonus")
+  dailyStreak    Int      @default(0) @map("daily_streak")
+  totalDailyBonus Int     @default(0) @map("total_daily_bonus")
+  isEmailVerified Boolean @default(false) @map("is_email_verified")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  verificationAttempts Int @default(0) @map("verification_attempts")
+  lastCodeSentAt DateTime? @map("last_code_sent_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  inventoryItems InventoryItem[]
+  transactions   Transaction[]
+  caseOpenings   CaseOpening[]
+  promoCodeUsage UserPromoCode[]
+  verificationCodes VerificationCode[]
+
+  @@map("users")
+}
+
+model Case {
+  id          String   @id @default(uuid())
+  name        String
+  description String?  @db.Text
+  price       Decimal  @db.Decimal(10, 2)
+  image       String?
+  rarity      Rarity   @default(COMMON)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  items       CaseItem[]
+  caseOpenings CaseOpening[]
+
+  @@map("cases")
+}
+
+model Item {
+  id          String   @id @default(uuid())
+  name        String
+  description String?  @db.Text
+  image       String?
+  rarity      Rarity
+  price       Decimal? @db.Decimal(10, 2)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  caseItems     CaseItem[]
+  inventoryItems InventoryItem[]
+  caseOpenings   CaseOpening[]
+
+  @@map("items")
+}
+
+model CaseItem {
+  id        String  @id @default(uuid())
+  caseId    String  @map("case_id")
+  itemId    String  @map("item_id")
+  rarity    Rarity  
+  dropChance Decimal @db.Decimal(5, 2)
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, itemId])
+  @@map("case_items")
+}
+
+model InventoryItem {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  itemId    String   @map("item_id")
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  @@map("inventory_items")
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  userId      String          @map("user_id")
+  type        TransactionType
+  amount      Decimal         @db.Decimal(10, 2)
+  description String?         @db.Text
+  createdAt   DateTime        @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+model CaseOpening {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  caseId    String   @map("case_id")
+  itemId    String   @map("item_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("case_openings")
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAW
+  CASE_PURCHASE
+  CASE_OPENING
+  ITEM_SALE
+  DAILY_BONUS
+}
+
+model PromoCode {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  description String?
+  coins       Decimal  @db.Decimal(10, 2)
+  isActive    Boolean  @default(true) @map("is_active")
+  maxUses     Int?     @map("max_uses")
+  usedCount   Int      @default(0) @map("used_count")
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  usedBy      UserPromoCode[]
+
+  @@map("promo_codes")
+}
+
+model UserPromoCode {
+  id          Int      @id @default(autoincrement())
+  userId      String   @map("user_id")
+  promoCodeId Int      @map("promo_code_id")
+  usedAt      DateTime @default(now()) @map("used_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, promoCodeId])
+  @@map("user_promo_codes")
+}
+
+model VerificationCode {
+  id          String   @id @default(uuid())
+  code        String
+  email       String
+  userId      String   @map("user_id")
+  type        String   // "registration", "password_reset", "login"
+  expiresAt   DateTime @map("expires_at")
+  used        Boolean  @default(false)
+  attempts    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email, code, type])
+  @@index([expiresAt])
+  @@unique([userId, type])
+  @@map("verification_codes")
+}
+

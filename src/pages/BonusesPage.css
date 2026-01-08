@@ -1,0 +1,700 @@
+.bonuses-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  min-height: calc(100vh - 86px);
+  background: var(--bg-gradient);
+  transition: background 0.3s ease;
+}
+
+.bonuses-page h1 {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.bonuses-page h2 {
+  color: var(--text-color);
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  transition: color 0.3s ease;
+}
+
+/* Секция ежедневного бонуса */
+.daily-bonus-section {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-color, #667eea), #2a1b3d);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.light-theme .daily-bonus-section {
+  background: linear-gradient(135deg, var(--primary-color, #6f2232), #8b4a5a);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.daily-bonus-title {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.streak-counter {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.streak-number {
+  font-size: 32px;
+  color: #FFD700;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+.bonus-reward-info {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.reward-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.reward-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.light-theme .reward-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reward-value {
+  color: #FFD700;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.reward-extra {
+  color: #4CAF50;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.countdown-timer {
+  color: #FFD700;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.week-progress {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.day-indicator {
+  flex: 1;
+  min-width: 40px;
+  max-width: 60px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.day-claimed {
+  background: #4CAF50;
+  color: white;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.day-pending {
+  background: #555;
+  color: #aaa;
+  border: 2px solid #777;
+}
+
+.light-theme .day-pending {
+  background: #e0e0e0;
+  color: #999;
+  border: 2px solid #ccc;
+}
+
+.day-current {
+  background: #FFD700;
+  color: #000;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+  font-weight: bold;
+}
+
+.bonus-history {
+  margin: 25px 0;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.light-theme .bonus-history {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.bonus-history h3 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.bonus-history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.bonus-history-item {
+  position: relative;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.light-theme .bonus-history-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.4));
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.bonus-history-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.bonus-history-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.light-theme .bonus-history-item:hover {
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bonus-history-item:hover::before {
+  opacity: 1;
+}
+
+.bonus-history-item.completed {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+  border-color: rgba(76, 175, 80, 0.4);
+}
+
+.bonus-history-item.current-day {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  animation: pulse-glow 2s infinite;
+}
+
+.bonus-history-item.special-day {
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(75, 0, 130, 0.2));
+  border-color: rgba(138, 43, 226, 0.5);
+}
+
+.bonus-history-item.special-day:hover {
+  box-shadow: 0 5px 25px rgba(138, 43, 226, 0.4);
+}
+
+.history-day-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.day-number {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 18px;
+  color: #FFD700;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.bonus-history-item.completed .day-number {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.4), rgba(76, 175, 80, 0.3));
+  color: #4CAF50;
+  border-color: rgba(76, 175, 80, 0.6);
+}
+
+.bonus-history-item.current-day .day-number {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #000;
+  border-color: #FFD700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  animation: pulse-number 2s infinite;
+}
+
+.bonus-history-item.special-day .day-number {
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.6), rgba(75, 0, 130, 0.4));
+  color: #fff;
+  border-color: rgba(138, 43, 226, 0.8);
+}
+
+.day-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.light-theme .day-label {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.history-reward-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward-coins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #FFD700;
+  font-weight: 600;
+}
+
+.coin-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.coin-amount {
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.coin-text {
+  font-size: 12px;
+  color: rgba(255, 215, 0, 0.8);
+  font-weight: 500;
+}
+
+.reward-extra-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #BA68C8;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: rgba(138, 43, 226, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.item-icon {
+  font-size: 16px;
+}
+
+.completed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(76, 175, 80, 0.3);
+  color: #4CAF50;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(255, 215, 0, 0.3);
+  color: #FFD700;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  }
+}
+
+@keyframes pulse-number {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-badge {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.claim-button {
+  width: 100%;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #000;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 15px 40px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  margin-top: 20px;
+}
+
+.claim-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+}
+
+.claim-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.claim-button:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.light-theme .claim-button:disabled {
+  background: #ccc;
+  color: #666;
+}
+
+.bonus-error {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.retry-button {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.retry-button:hover:not(:disabled) {
+  background: #d32f2f;
+  transform: translateY(-1px);
+}
+
+.retry-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bonus-success {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(76, 175, 80, 0.2);
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+.success-icon {
+  font-size: 32px;
+  color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+.success-message {
+  color: #4CAF50;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.bonus-item-received {
+  margin-top: 10px;
+  color: #FFD700;
+  font-size: 14px;
+}
+
+.last-claimed-info {
+  margin-top: 15px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+.light-theme .last-claimed-info {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Анимации */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes coinRain {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(100px) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.bonus-confetti {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #FFD700;
+  border-radius: 50%;
+  animation: coinRain 1s ease-out forwards;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* Сообщение о необходимости авторизации */
+.auth-required-message {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: var(--text-color);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.light-theme .auth-required-message {
+  background: rgba(0, 0, 0, 0.05);
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+}
+
+.auth-required-message p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: rgba(var(--text-color-rgb, 255, 255, 255), 0.7);
+}
+
+/* Другие секции */
+.other-bonuses,
+.achievements-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  color: var(--text-color);
+}
+
+.light-theme .other-bonuses,
+.light-theme .achievements-section {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.other-bonuses h2,
+.achievements-section h2 {
+  margin-bottom: 15px;
+}
+
+.other-bonuses p,
+.achievements-section p {
+  color: rgba(var(--text-color-rgb, 255, 255, 255), 0.6);
+  font-style: italic;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .bonuses-page {
+    padding: 15px;
+  }
+
+  .bonuses-page h1 {
+    font-size: 2rem;
+  }
+
+  .daily-bonus-section {
+    padding: 20px;
+  }
+
+  .daily-bonus-title {
+    font-size: 1.5rem;
+  }
+
+  .streak-counter {
+    font-size: 20px;
+  }
+
+  .streak-number {
+    font-size: 28px;
+  }
+
+  .reward-value {
+    font-size: 24px;
+  }
+
+  .countdown-timer {
+    font-size: 20px;
+  }
+
+  .week-progress {
+    gap: 5px;
+  }
+
+  .day-indicator {
+    min-width: 35px;
+    max-width: 50px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .claim-button {
+    font-size: 16px;
+    padding: 12px 30px;
+  }
+
+  .bonus-history-list {
+    grid-template-columns: 1fr;
+  }
+
+  .bonus-history-item {
+    padding: 12px;
+  }
+
+  .day-number {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .day-indicator {
+    min-width: 30px;
+    max-width: 40px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .streak-counter {
+    font-size: 18px;
+  }
+
+  .streak-number {
+    font-size: 24px;
+  }
+}

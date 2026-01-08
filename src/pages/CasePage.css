@@ -1,0 +1,363 @@
+/* src/pages/CasePage.css */
+.case-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.case-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.case-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: color 0.3s ease;
+}
+
+.light-theme .case-title {
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Рулетка */
+.wheel-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin: 3rem 0;
+  overflow: hidden;
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.wheel-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wheel {
+  display: flex;
+  height: 100%;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.wheel-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--border-color);
+  border-radius: 8px;
+  margin: 10px 5px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.light-theme .wheel-item {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wheel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wheel-item.won {
+  z-index: 10;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.wheel-center-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    transparent 0%,
+    #fff 20%,
+    #fff 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.light-theme .wheel-center-line {
+  background: linear-gradient(to bottom, 
+    transparent 0%,
+    #333 20%,
+    #333 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Кнопки */
+.case-actions {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Выигранный предмет */
+.won-item-display {
+  text-align: center;
+  margin: 2rem 0;
+  padding: 2rem;
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.won-item-display h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.won-item-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  border: 3px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  animation: winPulse 1s ease-in-out;
+  transition: border-color 0.3s ease;
+}
+
+.light-theme .won-item-card {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@keyframes winPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.won-item-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.won-item-info h3 {
+  margin: 0.5rem 0;
+  font-size: 1.3rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.rarity-badge {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 0 10px currentColor;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* Сетка предметов */
+.case-items-grid {
+  margin-top: 3rem;
+}
+
+.case-items-grid h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  transition: all 0.3s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  border-color: var(--primary-color);
+}
+
+.light-theme .item-card:hover {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.item-image {
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+.light-theme .item-image {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.item-name {
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.item-rarity {
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-shadow: 0 0 5px currentColor;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* Сообщения об ошибках */
+.error-message {
+  text-align: center;
+  color: var(--primary-color);
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(111, 34, 50, 0.1);
+  border-radius: 8px;
+  border: 1px solid var(--primary-color);
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .case-title {
+    font-size: 1.8rem;
+  }
+
+  .wheel-container {
+    height: 150px;
+  }
+
+  .wheel-item {
+    width: 120px !important;
+    height: 120px;
+  }
+
+  .items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .item-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+
